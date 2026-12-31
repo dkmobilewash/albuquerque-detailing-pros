@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Phone, Mail, MapPin, Clock, CheckCircle2 } from 'lucide-react';
 import SEO from '../components/SEO';
-import { supabase } from '../lib/supabase';
+import { submitLead } from '../lib/leads';
 import {
   NAP,
   BUSINESS_HOURS,
@@ -35,19 +35,20 @@ export default function ContactPage() {
     event.preventDefault();
     setStatus('submitting');
 
-    const { error } = await supabase.from('booking_requests').insert({
-      name: form.name,
-      phone: form.phone,
-      email: form.email,
-      make_model: form.vehicle,
-      service: form.service,
-      location: form.location,
-      message: form.message,
-      status: 'new',
-      source_page: '/contact',
+    const { ok } = await submitLead({
+      formType: 'Contact Page Submission',
+      fields: {
+        name: form.name,
+        phone: form.phone,
+        email: form.email,
+        vehicle: form.vehicle,
+        service: form.service,
+        location: form.location,
+        message: form.message,
+      },
     });
 
-    if (error) {
+    if (!ok) {
       setStatus('error');
       return;
     }

@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { X, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useBookingModal } from '../context/BookingModalContext';
-import { supabase } from '../lib/supabase';
+import { submitLead } from '../lib/leads';
 import { formatPhoneDisplay, getPhoneLink } from '../config/business';
 import { trackLeadSubmit } from '../utils/analytics';
 
@@ -26,15 +26,17 @@ export default function GlobalBookingModal() {
     event.preventDefault();
     setStatus('submitting');
 
-    const { error } = await supabase.from('booking_requests').insert({
-      name: form.name,
-      phone: form.phone,
-      year: form.year,
-      make_model: form.makeModel,
-      status: 'new',
+    const { ok } = await submitLead({
+      formType: 'Booking Request',
+      fields: {
+        name: form.name,
+        phone: form.phone,
+        year: form.year,
+        makeModel: form.makeModel,
+      },
     });
 
-    if (error) {
+    if (!ok) {
       setStatus('error');
       return;
     }

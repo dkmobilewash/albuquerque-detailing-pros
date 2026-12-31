@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { CheckCircle2 } from 'lucide-react';
-import { supabase } from '../lib/supabase';
+import { submitLead } from '../lib/leads';
 import { trackLeadSubmit } from '../utils/analytics';
 
 interface CostGuideFormProps {
@@ -20,13 +20,16 @@ export default function CostGuideForm({ city = 'Albuquerque', sourcePage }: Cost
 
     const contactType = contact.includes('@') ? 'email' : 'phone';
 
-    const { error } = await supabase.from('cost_guide_leads').insert({
-      contact,
-      contact_type: contactType,
-      source_page: sourcePage || window.location.pathname,
+    const { ok } = await submitLead({
+      formType: 'Cost Guide Lead',
+      fields: {
+        contact,
+        contactType,
+        sourcePage: sourcePage || window.location.pathname,
+      },
     });
 
-    if (error) {
+    if (!ok) {
       setStatus('error');
       return;
     }

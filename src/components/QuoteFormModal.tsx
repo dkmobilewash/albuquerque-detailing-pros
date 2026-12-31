@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { X, CheckCircle2 } from 'lucide-react';
-import { supabase } from '../lib/supabase';
+import { submitLead } from '../lib/leads';
 import { trackLeadSubmit } from '../utils/analytics';
 
 const EXTERNAL_BOOKING_URL = 'https://calendly.com/albuquerquedetailingpros/booking';
@@ -24,13 +24,16 @@ export default function QuoteFormModal({ isOpen, onClose }: QuoteFormModalProps)
 
     const vehicle = `${form.year} ${form.make} ${form.model}`.trim();
 
-    const { error } = await supabase.from('quote_submissions').insert({
-      name: form.name,
-      phone: form.phone,
-      vehicle,
+    const { ok } = await submitLead({
+      formType: 'Quote Request',
+      fields: {
+        name: form.name,
+        phone: form.phone,
+        vehicle,
+      },
     });
 
-    if (error) {
+    if (!ok) {
       setStatus('error');
       return;
     }

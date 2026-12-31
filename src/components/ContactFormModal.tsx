@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { X, CheckCircle2 } from 'lucide-react';
-import { supabase } from '../lib/supabase';
+import { submitLead } from '../lib/leads';
 import { trackLeadSubmit } from '../utils/analytics';
 
 interface ContactFormModalProps {
@@ -36,13 +36,16 @@ export default function ContactFormModal({ isOpen, onClose }: ContactFormModalPr
     event.preventDefault();
     setStatus('submitting');
 
-    const { error } = await supabase.from('contact_form_submissions').insert({
-      name: form.name,
-      phone: form.phone,
-      service_interest: form.serviceInterest,
+    const { ok } = await submitLead({
+      formType: 'Service Inquiry',
+      fields: {
+        name: form.name,
+        phone: form.phone,
+        serviceInterest: form.serviceInterest,
+      },
     });
 
-    if (error) {
+    if (!ok) {
       setStatus('error');
       return;
     }

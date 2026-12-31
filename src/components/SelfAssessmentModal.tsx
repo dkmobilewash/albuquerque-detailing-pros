@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { X, CheckCircle2 } from 'lucide-react';
-import { supabase } from '../lib/supabase';
+import { submitLead } from '../lib/leads';
 import { trackLeadSubmit } from '../utils/analytics';
 
 interface SelfAssessmentModalProps {
@@ -45,20 +45,23 @@ export default function SelfAssessmentModal({ isOpen, onClose }: SelfAssessmentM
     event.preventDefault();
     setSubmitting(true);
 
-    const { error } = await supabase.from('self_assessment_submissions').insert({
-      first_name: contact.firstName,
-      phone: contact.phone,
-      question_1: answers[0],
-      question_2: answers[1],
-      question_3: answers[2],
-      question_4: answers[3],
-      yes_count: yesCount,
-      assessment_result: result,
+    const { ok } = await submitLead({
+      formType: 'Self-Assessment Submission',
+      fields: {
+        firstName: contact.firstName,
+        phone: contact.phone,
+        question1: answers[0],
+        question2: answers[1],
+        question3: answers[2],
+        question4: answers[3],
+        yesCount,
+        assessmentResult: result,
+      },
     });
 
     setSubmitting(false);
 
-    if (error) return;
+    if (!ok) return;
 
     trackLeadSubmit('self_assessment_modal', { result });
     setStep('confirmation');
