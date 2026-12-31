@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import ServicePageTemplate from '../../components/ServicePageTemplate';
 
 export function InteriorDetailingPage() {
@@ -11,6 +12,30 @@ export function InteriorDetailingPage() {
       keywords="interior car detailing Albuquerque, car interior cleaning, pet odor removal"
       imageUrl="/images/amg-gle-interior-clean.webp"
       introText="Albuquerque's dry climate and intense sun are hard on interiors — fading dash plastics, cracking leather, and baking in dust and odor. Our interior detailing service is built to counter all three."
+      localContext={
+        <>
+          <p className="text-gray-700 leading-relaxed">
+            Cabin air intakes pull in whatever is blowing outside, and what's blowing outside varies a lot across the
+            metro. Properties near horse pastures in{' '}
+            <Link to="/corrales" className="underline hover:no-underline font-semibold">Corrales</Link> deal with hay
+            dust and dander working into vents and door seals well beyond what a typical driveway sees, while vehicles
+            near the farms of the{' '}
+            <Link to="/north-valley" className="underline hover:no-underline font-semibold">North Valley</Link> pick
+            up a faint crop residue carried on the wind during growing season — neither responds well to a quick
+            vacuum alone.
+          </p>
+          <p className="text-gray-700 leading-relaxed">
+            If dust and odor keep coming back faster than they should, it's often worth pairing a deep interior clean
+            with our{' '}
+            <Link to="/service/mobile-auto-detailing" className="underline hover:no-underline font-semibold">
+              full mobile detail
+            </Link>{' '}
+            so the exterior stops tracking as much back inside, or stepping up to{' '}
+            <Link to="/ceramic-coating" className="underline hover:no-underline font-semibold">ceramic coating</Link>{' '}
+            if exterior dust is the bigger recurring issue.
+          </p>
+        </>
+      }
       whatIncluded={[
         'Full vacuum of carpets, seats, and trunk',
         'Steam extraction for carpets and upholstery',
@@ -72,6 +97,30 @@ export function ExteriorDetailingPage() {
       keywords="exterior car detailing Albuquerque, car wash and wax Albuquerque"
       imageUrl="/images/amg-gle-exterior-black.webp"
       introText="Albuquerque's wind-blown dust and hard water make proper exterior care essential. Our process is built to safely remove contaminants without introducing new scratches."
+      localContext={
+        <>
+          <p className="text-gray-700 leading-relaxed">
+            Not all dust is the same, and treating it that way is how paint gets scratched. West Side neighborhoods
+            like{' '}
+            <Link to="/paradise-hills" className="underline hover:no-underline font-semibold">Paradise Hills</Link>{' '}
+            catch finer, darker grit off the volcanic escarpment near the West Mesa, while homes along the fairways in{' '}
+            <Link to="/tanoan" className="underline hover:no-underline font-semibold">Tanoan</Link> pick up turf
+            overspray and fertilizer residue from the golf course that behaves differently than plain road dust once
+            it dries. Our pre-rinse and two-bucket method is built to float both off safely rather than grind them
+            into the clear coat.
+          </p>
+          <p className="text-gray-700 leading-relaxed">
+            If a wash alone isn't restoring the gloss you're expecting, the contamination has likely already etched
+            in — that's a job for{' '}
+            <Link to="/service/paint-correction" className="underline hover:no-underline font-semibold">
+              paint correction
+            </Link>
+            , ideally followed by{' '}
+            <Link to="/ceramic-coating" className="underline hover:no-underline font-semibold">ceramic coating</Link>{' '}
+            so the next round of dust has a harder time bonding in the first place.
+          </p>
+        </>
+      }
       whatIncluded={[
         'Two-bucket hand wash with pH-neutral soap',
         'Clay bar paint decontamination',
@@ -133,6 +182,30 @@ export function PaintCorrectionPage() {
       keywords="paint correction Albuquerque, swirl mark removal, scratch removal car"
       imageUrl="/images/cadillac-escalade-v-exterior-black.webp"
       introText="Years of automatic car washes and Albuquerque's dust leave most vehicles with a network of fine swirl marks. Paint correction restores a flat, reflective finish by carefully leveling the clear coat."
+      localContext={
+        <>
+          <p className="text-gray-700 leading-relaxed">
+            Some of the deepest correction work we do traces back to water, not wind. Many{' '}
+            <Link to="/rio-rancho" className="underline hover:no-underline font-semibold">Rio Rancho</Link> homes run
+            on well water with a heavier mineral load than Albuquerque's municipal supply, and spots left to air-dry
+            repeatedly can etch into the clear coat rather than just sitting on top of it. Up in the foothills,{' '}
+            <Link to="/sandia-heights" className="underline hover:no-underline font-semibold">Sandia Heights</Link>{' '}
+            vehicles parked under piñon trees deal with sap that, if scraped off instead of properly softened, pulls
+            at the finish and leaves marks that look a lot like swirl marks once the sap itself is gone.
+          </p>
+          <p className="text-gray-700 leading-relaxed">
+            Both cases are worth the full correction process rather than a quick polish, and both benefit from
+            finishing with{' '}
+            <Link to="/ceramic-coating" className="underline hover:no-underline font-semibold">ceramic coating</Link>{' '}
+            afterward — it gives mineral-laden water and sap alike a smoother, less porous surface to bond to. If the
+            damage is more about dullness than etching, our{' '}
+            <Link to="/service/exterior-detailing" className="underline hover:no-underline font-semibold">
+              exterior detailing
+            </Link>{' '}
+            service may be all you need first.
+          </p>
+        </>
+      }
       whatIncluded={[
         'Paint depth measurement',
         'Full decontamination wash and clay bar treatment',
@@ -194,6 +267,30 @@ export function HeadlightRestorationPage() {
       keywords="headlight restoration Albuquerque, cloudy headlights fix"
       imageUrl="/images/headlight-restoration-before-after.webp"
       introText="Cloudy, yellowed headlights are extremely common in Albuquerque's high-UV climate — and they can cut usable light output by more than half, making this a safety issue as much as a cosmetic one."
+      localContext={
+        <>
+          <p className="text-gray-700 leading-relaxed">
+            UV exposure scales with elevation, and the metro has a wide elevation range for one city. A vehicle garaged
+            down near the river sees meaningfully less cumulative UV than one parked outdoors in{' '}
+            <Link to="/sandia-heights" className="underline hover:no-underline font-semibold">Sandia Heights</Link>{' '}
+            or the higher parts of{' '}
+            <Link to="/tanoan" className="underline hover:no-underline font-semibold">Tanoan</Link>, which is part of
+            why headlight oxidation often shows up earlier on foothills vehicles than their age alone would suggest.
+          </p>
+          <p className="text-gray-700 leading-relaxed">
+            Headlights usually aren't the only UV casualty by the time they've gone cloudy — if the surrounding paint
+            looks chalky too, it's worth having us check whether{' '}
+            <Link to="/service/paint-correction" className="underline hover:no-underline font-semibold">
+              paint correction
+            </Link>{' '}
+            is warranted at the same visit, and a{' '}
+            <Link to="/service/exterior-detailing" className="underline hover:no-underline font-semibold">
+              full exterior detail
+            </Link>{' '}
+            afterward makes the restored lenses look as good as the rest of the car.
+          </p>
+        </>
+      }
       whatIncluded={[
         'Lens oxidation assessment',
         'Wet-sanding to remove oxidized layer',
@@ -254,6 +351,30 @@ export function EngineBayDetailingPage() {
       keywords="engine bay detailing Albuquerque, engine cleaning car"
       imageUrl="/images/audi-engine-bay-detail.webp"
       introText="A clean engine bay does more than look good — it makes new leaks immediately visible and signals a well-maintained vehicle to buyers and mechanics alike."
+      localContext={
+        <>
+          <p className="text-gray-700 leading-relaxed">
+            Engine bays on rural properties take on a different kind of grime than a typical city commuter. Long
+            unpaved driveways common in{' '}
+            <Link to="/los-ranchos" className="underline hover:no-underline font-semibold">Los Ranchos</Link> and{' '}
+            <Link to="/corrales" className="underline hover:no-underline font-semibold">Corrales</Link> send fine dust
+            up into the bay on every trip in and out, and active construction zones around{' '}
+            <Link to="/rio-rancho" className="underline hover:no-underline font-semibold">Rio Rancho</Link> add a
+            finer, more persistent layer that settles on hoses, belts, and the underside of the hood between washes.
+          </p>
+          <p className="text-gray-700 leading-relaxed">
+            None of that needs to be a driveway project — our{' '}
+            <Link to="/service/mobile-auto-detailing" className="underline hover:no-underline font-semibold">
+              full mobile detail
+            </Link>{' '}
+            already brings everything needed for a safe, low-pressure clean on-site, and pairing it with{' '}
+            <Link to="/service/exterior-detailing" className="underline hover:no-underline font-semibold">
+              exterior detailing
+            </Link>{' '}
+            keeps the rest of the vehicle from undoing the work the next time it's driven.
+          </p>
+        </>
+      }
       whatIncluded={[
         'Coverage of sensitive electrical components and intake',
         'Engine-safe degreaser application',

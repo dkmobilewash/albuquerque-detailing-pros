@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import ServicePageTemplate from '../../components/ServicePageTemplate';
 
 export default function MobileAutoDetailingPage() {
@@ -11,6 +12,25 @@ export default function MobileAutoDetailingPage() {
       keywords="mobile auto detailing Albuquerque, mobile car detailing near me"
       imageUrl="/images/bmw-7-series-exterior-wash.webp"
       introText="Our mobile auto detailing service is fully self-contained, meaning we bring our own water and power directly to you. No shop drop-off, no coordinating a ride, and no waiting around — just a full detail wherever your vehicle already is."
+      localContext={
+        <>
+          <p className="text-gray-700 leading-relaxed">
+            Being self-contained matters more here than it would in a milder climate. Many Albuquerque-area HOAs,
+            including gated communities like{' '}
+            <Link to="/tanoan" className="underline hover:no-underline font-semibold">Tanoan</Link>, restrict
+            hose-and-bucket washing in driveways outright, and a van that brings its own water and power sidesteps
+            that rule entirely instead of running into it.
+          </p>
+          <p className="text-gray-700 leading-relaxed">
+            It also means we can reach properties a shop-based detailer can't easily serve — long gravel driveways in{' '}
+            <Link to="/corrales" className="underline hover:no-underline font-semibold">Corrales</Link> or large rural
+            lots in <Link to="/los-ranchos" className="underline hover:no-underline font-semibold">Los Ranchos</Link>{' '}
+            included. If your vehicle also needs its finish protected rather than just cleaned, pair this with{' '}
+            <Link to="/ceramic-coating" className="underline hover:no-underline font-semibold">ceramic coating</Link>{' '}
+            so the next wash is easier than this one.
+          </p>
+        </>
+      }
       whatIncluded={[
         'Full interior vacuum and wipe-down',
         'Two-bucket hand wash exterior',

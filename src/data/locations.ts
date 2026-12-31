@@ -33,6 +33,10 @@ export interface LocationContent {
   process: LocationProcessStep[];
   founderText: string;
   faqs: FAQItem[];
+  /** Slugs of the 2 services most relevant to this area's specific conditions. */
+  recommendedServiceSlugs: [string, string];
+  /** Slugs of 2-3 nearby location pages worth cross-linking to. */
+  nearbyAreaSlugs: string[];
 }
 
 const DEFAULT_PROCESS: LocationProcessStep[] = [
@@ -77,6 +81,11 @@ export const locationContent: LocationContent[] = [
         description:
           "Albuquerque's water supply has moderate mineral content. Left to air-dry on a hood or windshield, it leaves behind the pale, ring-shaped deposits we remove constantly during exterior details.",
       },
+      {
+        title: 'Winter De-Icer Residue',
+        description:
+          "The city treats arterial roads like Lomas, Central, and the I-25/I-40 interchange with magnesium chloride during winter storms. That brine splashes up into wheel wells and lower panels, and left in place it accelerates corrosion on brake lines and exposed metal far faster than plain snowmelt would.",
+      },
     ],
     maintenanceTips: [
       'Keep a microfiber towel in your vehicle during monsoon season (July-September) to wipe down mirrors and windows if you get caught in a dust-then-rain cycle before a proper wash.',
@@ -109,6 +118,8 @@ export const locationContent: LocationContent[] = [
       'We are mobile-only, self-contained, and built our process around Albuquerque conditions specifically — not a generic detailing checklist imported from a different climate.',
     process: DEFAULT_PROCESS,
     founderText: FOUNDER_TEXT,
+    recommendedServiceSlugs: ['ceramic-coating', 'exterior-detailing'],
+    nearbyAreaSlugs: ['rio-rancho', 'north-valley', 'tanoan'],
     faqs: [
       { question: 'Do you serve all of Albuquerque, including the Northeast Heights and West Side?', answer: 'Yes, we serve the entire Albuquerque metro including the Northeast Heights, West Side, Downtown, and surrounding neighborhoods.' },
       { question: 'How quickly can I get an appointment in Albuquerque?', answer: 'Most Albuquerque appointments are available within 2-4 business days, sometimes sooner.' },
@@ -146,6 +157,11 @@ export const locationContent: LocationContent[] = [
         description:
           'Many residents commute into Albuquerque daily via Hwy 528, Paseo del Norte, or Alameda, adding highway miles that accumulate bug splatter, brake dust, and interior wear faster than a short in-town commute.',
       },
+      {
+        title: 'Well-Water Mineral Content',
+        description:
+          "Rio Rancho draws much of its municipal supply from groundwater wells rather than the Rio Grande surface water Albuquerque blends in, and well water here tends to carry a different, sometimes heavier mineral load. That shows up as more stubborn spotting on vehicles washed with a hose at home and left to air-dry.",
+      },
     ],
     maintenanceTips: [
       'If you live near an active subdivision under construction, consider a shorter 6-8 week exterior interval rather than the standard 8-12 weeks until the dust settles.',
@@ -177,6 +193,8 @@ export const locationContent: LocationContent[] = [
     whatSetsUsApart: 'We understand Rio Rancho\'s specific mix of mesa wind exposure and new-development dust, and tailor our exterior process accordingly.',
     process: DEFAULT_PROCESS,
     founderText: FOUNDER_TEXT,
+    recommendedServiceSlugs: ['paint-correction', 'ceramic-coating'],
+    nearbyAreaSlugs: ['albuquerque', 'corrales'],
     faqs: [
       { question: 'Do you serve all of Rio Rancho?', answer: 'Yes, including established neighborhoods and newer developments throughout the city.' },
       { question: 'Is mobile detailing allowed in my Rio Rancho HOA?', answer: 'Our self-contained vans typically comply with HOA restrictions on hose-and-bucket washing since we bring our own water and power.' },
@@ -214,6 +232,11 @@ export const locationContent: LocationContent[] = [
         description:
           "Properties with horses or livestock often have additional organic debris — hay, dust, and dander — that settles into a parked vehicle's cabin filter and door seals beyond what a typical residential property sees.",
       },
+      {
+        title: 'Open-Range Livestock Encounters',
+        description:
+          "Corrales still enforces an open-range ordinance in parts of the village, meaning livestock can legally be on or near the roadway. Vehicles parked near pastures or along quieter lanes pick up manure splash and mud kicked up by passing horses, which needs different cleanup than typical road grime.",
+      },
     ],
     maintenanceTips: [
       'Rinse your undercarriage and wheel wells after acequia irrigation season (typically spring through early fall) to prevent silty mud from drying and trapping moisture against metal components.',
@@ -245,6 +268,8 @@ export const locationContent: LocationContent[] = [
     whatSetsUsApart: 'We are comfortable working on unpaved driveways and understand Corrales-specific mud and dust conditions that a standard city-based detailer might not.',
     process: DEFAULT_PROCESS,
     founderText: FOUNDER_TEXT,
+    recommendedServiceSlugs: ['interior-detailing', 'exterior-detailing'],
+    nearbyAreaSlugs: ['rio-rancho', 'north-valley', 'los-ranchos'],
     faqs: [
       { question: 'Can you work on a dirt or gravel driveway?', answer: 'Yes, our van is fully self-contained and works well on unpaved surfaces.' },
       { question: 'Do you handle heavy mud buildup?', answer: 'Yes, our exterior process is adjusted for heavier mud and dust common in Corrales.' },
@@ -282,6 +307,11 @@ export const locationContent: LocationContent[] = [
         description:
           'Many North Valley properties have longer driveways than typical city lots, meaning more self-generated dust on every trip in and out.',
       },
+      {
+        title: 'Lavender and Crop Residue',
+        description:
+          "Properties near working farms like Los Poblanos pick up more than dust during growing season — lavender and crop residue carried on the wind can leave a faint, sticky film on paint and windshields that a plain water rinse does not fully lift.",
+      },
     ],
     maintenanceTips: [
       'Time washes around planting and harvest seasons on nearby farms if you are close to active agricultural land — dust levels noticeably spike during those windows.',
@@ -313,6 +343,8 @@ export const locationContent: LocationContent[] = [
     whatSetsUsApart: 'We tailor our exterior process for the North Valley\'s unpaved roads and agricultural dust rather than applying a one-size-fits-all city wash.',
     process: DEFAULT_PROCESS,
     founderText: FOUNDER_TEXT,
+    recommendedServiceSlugs: ['exterior-detailing', 'interior-detailing'],
+    nearbyAreaSlugs: ['corrales', 'los-ranchos', 'albuquerque'],
     faqs: [
       { question: 'Do you serve properties near Los Poblanos and the acequias?', answer: 'Yes, we regularly service the North Valley including properties near agricultural land and irrigation ditches.' },
       { question: 'How do you handle heavier dust here?', answer: 'We adjust our wash process, including extra rinse steps, to safely remove heavier dust without scratching.' },
@@ -350,6 +382,11 @@ export const locationContent: LocationContent[] = [
         description:
           'Enthusiast and luxury vehicles in Tanoan often warrant more careful, multi-stage paint correction than a standard daily driver, since owners are more likely to notice and care about fine swirl marks.',
       },
+      {
+        title: 'Golf Course Irrigation Overspray',
+        description:
+          'Homes along the Tanoan Country Club fairways sit close enough to the course\'s irrigation and fertilizer program that overspray and fine turf debris can drift onto vehicles parked nearest the greens, leaving a residue that is easy to mistake for ordinary dust but behaves differently when it dries.',
+      },
     ],
     maintenanceTips: [
       'Check your HOA guidelines on vehicle washing and parking before scheduling any at-home service — our self-contained setup is designed to work within those restrictions.',
@@ -381,6 +418,8 @@ export const locationContent: LocationContent[] = [
     whatSetsUsApart: 'Our self-contained equipment keeps us HOA-compliant in communities like Tanoan, and we bring extra care to higher-end and enthusiast vehicles.',
     process: DEFAULT_PROCESS,
     founderText: FOUNDER_TEXT,
+    recommendedServiceSlugs: ['ceramic-coating', 'paint-correction'],
+    nearbyAreaSlugs: ['albuquerque', 'sandia-heights'],
     faqs: [
       { question: 'Is your service compliant with Tanoan HOA rules?', answer: 'Yes, our self-contained vans do not use your home water or power, keeping us compliant with most HOA restrictions on at-home washing.' },
       { question: 'Do you work on luxury or enthusiast vehicles?', answer: 'Yes, we regularly detail higher-end vehicles and take extra care with paint correction and coating application.' },
@@ -418,6 +457,11 @@ export const locationContent: LocationContent[] = [
         description:
           "Without a garage or carport, a daily driver in Paradise Hills accumulates the equivalent of a much older vehicle's worth of UV exposure within just a few years.",
       },
+      {
+        title: 'Volcanic Escarpment Dust',
+        description:
+          "Paradise Hills sits close to the basalt escarpment near Petroglyph National Monument, and wind off that volcanic rock field carries a finer, darker dust than typical valley sediment. It shows up more visibly on light-colored paint and tends to be more abrasive if wiped away dry rather than rinsed.",
+      },
     ],
     maintenanceTips: [
       'If your vehicle sits in an uncovered driveway, a reflective windshield sunshade used every day — not just in summer — makes a measurable difference in dash and seat longevity.',
@@ -449,6 +493,8 @@ export const locationContent: LocationContent[] = [
     whatSetsUsApart: 'We account for the West Side mesa\'s wind and sun exposure with an adjusted wash process and a strong recommendation for UV-protective coatings.',
     process: DEFAULT_PROCESS,
     founderText: FOUNDER_TEXT,
+    recommendedServiceSlugs: ['ceramic-coating', 'headlight-restoration'],
+    nearbyAreaSlugs: ['albuquerque', 'rio-rancho'],
     faqs: [
       { question: 'Do you serve the entire Paradise Hills area?', answer: 'Yes, we cover all of Paradise Hills and the surrounding West Side.' },
       { question: 'Is ceramic coating especially useful here?', answer: 'Yes, given how many homes in the area lack covered parking, ceramic coating provides valuable UV and dust protection.' },
@@ -486,6 +532,11 @@ export const locationContent: LocationContent[] = [
         description:
           'Properties along the mature tree corridor fare better against UV fading than those on more open stretches of the village, so recommendations vary more by specific address here than in denser neighborhoods.',
       },
+      {
+        title: 'Cottonwood Cotton Buildup',
+        description:
+          "Female cottonwoods along the river corridor release dense drifts of cotton-like seed fluff in late spring. It is lighter than pollen but mats into grille openings, mirror housings, and cabin air intakes, and it holds moisture against paint long after a rain has passed.",
+      },
     ],
     maintenanceTips: [
       'If your property has an unpaved driveway, treat it like Corrales for scheduling purposes — every 6-8 weeks rather than the standard 8-12.',
@@ -517,6 +568,8 @@ export const locationContent: LocationContent[] = [
     whatSetsUsApart: 'We bring the same rural-road, agricultural-dust expertise here that we use in Corrales and the North Valley, with flexible scheduling for larger properties.',
     process: DEFAULT_PROCESS,
     founderText: FOUNDER_TEXT,
+    recommendedServiceSlugs: ['paint-correction', 'exterior-detailing'],
+    nearbyAreaSlugs: ['corrales', 'north-valley'],
     faqs: [
       { question: 'Do you serve Los Ranchos de Albuquerque?', answer: 'Yes, we regularly service the Los Ranchos community.' },
       { question: 'Can you handle multiple vehicles on a large property?', answer: 'Yes, we routinely service multiple vehicles in a single visit for larger properties.' },
@@ -554,6 +607,11 @@ export const locationContent: LocationContent[] = [
         description:
           'Sandia Heights sees more frequent light snow and freezing temperatures than lower parts of Albuquerque, which means road treatment chemicals and cold-weather paint care matter more here than in most of the metro.',
       },
+      {
+        title: 'Piñon Sap Drip',
+        description:
+          'Vehicles parked under the piñon and juniper common throughout the foothills pick up sap droplets that harden into a sticky, amber residue. Left on the clear coat, it is far more stubborn than tree pollen or dust and can pull at the finish if scraped off instead of properly softened and lifted.',
+      },
     ],
     maintenanceTips: [
       'Prioritize UV-protectant interior conditioning here more than almost anywhere else in the metro — the elevation genuinely changes the math on how fast dash and leather fade.',
@@ -585,6 +643,8 @@ export const locationContent: LocationContent[] = [
     whatSetsUsApart: 'We factor in the added elevation and UV intensity of the foothills, recommending stronger protection than we would for valley-floor vehicles.',
     process: DEFAULT_PROCESS,
     founderText: FOUNDER_TEXT,
+    recommendedServiceSlugs: ['ceramic-coating', 'interior-detailing'],
+    nearbyAreaSlugs: ['tanoan', 'albuquerque'],
     faqs: [
       { question: 'Do you service the Sandia Heights foothills area?', answer: 'Yes, including steep driveways and foothill terrain.' },
       { question: 'Is UV protection more important at this elevation?', answer: 'Yes, higher elevation means more intense UV exposure, so we recommend stronger interior UV treatment and ceramic coating here.' },

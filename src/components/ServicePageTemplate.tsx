@@ -1,10 +1,12 @@
-import { useState } from 'react';
-import { Check, ChevronDown, Phone, AlertCircle, X } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+import { Check, ChevronDown, Phone, AlertCircle, X, MapPin } from 'lucide-react';
 import SEO from './SEO';
 import { FAQSchema } from './SchemaMarkup';
 import RelatedServices from './RelatedServices';
 import { getPhoneLink, formatPhoneDisplay } from '../config/business';
 import { useBookingModal } from '../context/BookingModalContext';
+import { locationContent } from '../data/locations';
 import type { FAQItem } from '../types';
 
 interface BenefitOrAudience {
@@ -31,6 +33,7 @@ interface ServicePageTemplateProps {
   keywords?: string;
   imageUrl?: string;
   introText?: string;
+  localContext?: ReactNode;
   whatIncluded: string[];
   processSteps?: ProcessStep[];
   signsYouNeedIt?: string[];
@@ -51,6 +54,7 @@ export default function ServicePageTemplate({
   keywords,
   imageUrl,
   introText,
+  localContext,
   whatIncluded,
   processSteps,
   signsYouNeedIt,
@@ -107,6 +111,15 @@ export default function ServicePageTemplate({
         <section className="py-12 bg-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <p className="text-gray-700 leading-relaxed">{introText}</p>
+          </div>
+        </section>
+      )}
+
+      {localContext && (
+        <section className="py-16 bg-gray-50">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+            <h2 className="text-2xl font-bold mb-2">Built for Albuquerque's Conditions</h2>
+            {localContext}
           </div>
         </section>
       )}
@@ -220,6 +233,27 @@ export default function ServicePageTemplate({
           </div>
         </section>
       )}
+
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl font-bold mb-2 text-center">Available Throughout the Albuquerque Metro</h2>
+          <p className="text-gray-600 text-center mb-8 max-w-2xl mx-auto">
+            {title} is available at your home, office, or job site anywhere in our service area.
+          </p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            {locationContent.map((location) => (
+              <Link
+                key={location.slug}
+                to={`/${location.slug}/${slug}`}
+                className="flex items-center gap-2 bg-white border border-gray-200 rounded-lg px-4 py-3 text-sm font-medium hover:border-black"
+              >
+                <MapPin className="w-4 h-4 text-gray-500 flex-shrink-0" />
+                {location.name}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">

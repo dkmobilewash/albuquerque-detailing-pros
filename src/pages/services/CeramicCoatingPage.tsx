@@ -1,11 +1,13 @@
 import { useState } from 'react';
-import { ChevronDown, Phone, Check, AlertTriangle, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ChevronDown, Phone, Check, AlertTriangle, X, MapPin } from 'lucide-react';
 import SEO from '../../components/SEO';
 import { FAQSchema } from '../../components/SchemaMarkup';
 import CeramicCoatingDiagram from '../../components/CeramicCoatingDiagram';
 import RelatedServices from '../../components/RelatedServices';
 import { getPhoneLink, formatPhoneDisplay } from '../../config/business';
 import { useBookingModal } from '../../context/BookingModalContext';
+import { locationContent } from '../../data/locations';
 
 const TIERS = [
   { name: 'Single-Layer Coating', duration: '2 years', text: 'Entry-level nano-ceramic protection, ideal for daily drivers on a budget.' },
@@ -255,6 +257,52 @@ export default function CeramicCoatingPage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+          <h2 className="text-2xl font-bold mb-2 text-center">Where It Pays Off Fastest Across the Metro</h2>
+          <p className="text-gray-700 leading-relaxed">
+            Coating priority isn't the same everywhere we work. In{' '}
+            <Link to="/sandia-heights" className="underline hover:no-underline font-semibold">Sandia Heights</Link>{' '}
+            and the higher parts of{' '}
+            <Link to="/tanoan" className="underline hover:no-underline font-semibold">Tanoan</Link>, elevation alone
+            pushes UV exposure well above the valley floor, which is where we see coated paint hold its gloss longest
+            compared to waxed paint parked the same way. In{' '}
+            <Link to="/rio-rancho" className="underline hover:no-underline font-semibold">Rio Rancho</Link>, the
+            payoff shows up differently — mesa wind and construction dust bond far less aggressively to a coated
+            surface than to bare clear coat, which is why rinse-only maintenance actually works there.
+          </p>
+          <p className="text-gray-700 leading-relaxed">
+            If your paint already shows swirl marks or oxidation, start with{' '}
+            <Link to="/service/paint-correction" className="underline hover:no-underline font-semibold">
+              paint correction
+            </Link>{' '}
+            first — coating locks in whatever condition the paint is in when it's applied, so correcting it
+            beforehand is what makes the multi-year protection actually worth it.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl font-bold mb-2 text-center">Available Throughout the Albuquerque Metro</h2>
+          <p className="text-gray-600 text-center mb-8 max-w-2xl mx-auto">
+            Ceramic coating is available at your home, office, or job site anywhere in our service area.
+          </p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            {locationContent.map((location) => (
+              <Link
+                key={location.slug}
+                to={`/${location.slug}/ceramic-coating`}
+                className="flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-lg px-4 py-3 text-sm font-medium hover:border-black"
+              >
+                <MapPin className="w-4 h-4 text-gray-500 flex-shrink-0" />
+                {location.name}
+              </Link>
+            ))}
+          </div>
+        </div>
       </section>
 
       <section className="py-16 bg-gray-50">

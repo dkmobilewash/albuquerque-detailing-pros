@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
-import { ChevronDown, Phone, Quote, AlertTriangle, CheckCircle2 } from 'lucide-react';
+import { ChevronDown, Phone, Quote, AlertTriangle, CheckCircle2, MapPin } from 'lucide-react';
 import SEO from '../components/SEO';
 import { FAQSchema } from '../components/SchemaMarkup';
 import PopularPackages from '../components/PopularPackages';
 import { getPhoneLink, formatPhoneDisplay, SERVICES } from '../config/business';
 import { useBookingModal } from '../context/BookingModalContext';
-import type { LocationContent } from '../data/locations';
+import { locationContent, type LocationContent } from '../data/locations';
 
 interface LocationPageProps {
   content: LocationContent;
@@ -52,6 +52,17 @@ export default function LocationPage({ content }: LocationPageProps) {
         <h2 className="text-2xl font-bold mb-2">Why {content.name} Trusts Us</h2>
         <p className="text-gray-700 leading-relaxed">{content.whyUs[0]}</p>
         <p className="text-gray-700 leading-relaxed">{content.whyUs[1]}</p>
+        <p className="text-gray-700 leading-relaxed">
+          Given the conditions above, most {content.name} customers start with our{' '}
+          <Link to={`/${content.slug}/${content.recommendedServiceSlugs[0]}`} className="font-semibold underline hover:no-underline">
+            {SERVICES.find((s) => s.slug === content.recommendedServiceSlugs[0])?.title}
+          </Link>{' '}
+          and add{' '}
+          <Link to={`/${content.slug}/${content.recommendedServiceSlugs[1]}`} className="font-semibold underline hover:no-underline">
+            {SERVICES.find((s) => s.slug === content.recommendedServiceSlugs[1])?.title}
+          </Link>{' '}
+          once they see the difference it makes.
+        </p>
       </section>
 
       <section className="py-16 bg-gray-50">
@@ -152,6 +163,31 @@ export default function LocationPage({ content }: LocationPageProps) {
           </div>
         </div>
       </section>
+
+      {content.nearbyAreaSlugs.length > 0 && (
+        <section className="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl font-bold mb-8 text-center">Nearby Areas We Also Serve</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {content.nearbyAreaSlugs.map((slug) => {
+              const nearby = locationContent.find((l) => l.slug === slug);
+              if (!nearby) return null;
+              return (
+                <Link
+                  key={slug}
+                  to={`/${nearby.slug}`}
+                  className="bg-white border border-gray-200 rounded-lg p-5 hover:border-black transition-colors"
+                >
+                  <div className="flex items-center gap-2 mb-2">
+                    <MapPin className="w-4 h-4 text-gray-500" />
+                    <h3 className="font-bold">{nearby.name}</h3>
+                  </div>
+                  <p className="text-sm text-gray-600">{nearby.environment}</p>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       <PopularPackages />
 
