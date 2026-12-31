@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronDown, Phone, Check } from 'lucide-react';
+import { ChevronDown, Phone, Check, AlertTriangle, X } from 'lucide-react';
 import SEO from '../../components/SEO';
 import { FAQSchema } from '../../components/SchemaMarkup';
 import CeramicCoatingDiagram from '../../components/CeramicCoatingDiagram';
@@ -20,6 +20,36 @@ const PROCESS_STEPS = [
   { step: 'Surface Prep', text: 'Panel wipe-down removes any polishing oils so the coating bonds properly.' },
   { step: 'Coating Application', text: 'Professional-grade ceramic coating is applied panel by panel by hand.' },
   { step: 'Cure Time', text: 'The vehicle is kept dry and undisturbed while the coating cures and bonds.' },
+];
+
+const COMPARISON = [
+  { name: 'Carnauba Wax', durability: '3-4 months', hydrophobic: 'Moderate', chemicalResistance: 'Low', maintenance: 'Reapply every 2-3 months' },
+  { name: 'Synthetic Sealant', durability: '4-6 months', hydrophobic: 'Good', chemicalResistance: 'Moderate', maintenance: 'Reapply twice a year' },
+  { name: 'Ceramic Coating', durability: '2-5+ years', hydrophobic: 'Excellent', chemicalResistance: 'High', maintenance: 'Rinse-only washing, annual inspection' },
+  { name: 'Paint Protection Film (PPF)', durability: '5-10 years', hydrophobic: 'None on its own', chemicalResistance: 'Moderate', maintenance: 'Physical impact protection only, not chemical' },
+];
+
+const MAINTENANCE_REQUIREMENTS = [
+  'Avoid washing for at least 7-10 days after application while the coating fully cures and cross-links — washing too early can disrupt the bond before it sets.',
+  'Use only pH-neutral car wash soap. Anything alkaline or acidic can degrade the hydrophobic topcoat over time.',
+  "Skip automatic car washes with wax-additive \"protectant\" sprays — many contain fillers that sit on top of the coating and interfere with its performance rather than add to it.",
+  'A quick rinse-only wash is often enough for routine maintenance, since dust and light grime don\'t bond to a coated surface the way they do to bare clear coat.',
+  'Have the coating inspected annually. Sheeting and beading naturally diminish over the years even when the underlying protection layer is still largely intact.',
+];
+
+const COMMON_MISTAKES = [
+  { title: 'Washing Within the First Week', description: 'Washing before the coating fully cures can disrupt the cross-linking process before the bond is complete.' },
+  { title: 'Using Dish Soap or Degreasers', description: "These strip the coating's hydrophobic topcoat over time, even though the underlying ceramic layer often survives." },
+  { title: 'Assuming "Coated" Means "Never Wash"', description: 'The coating reduces how aggressively contaminants bond, but it does not eliminate the need for maintenance washing entirely.' },
+  { title: 'Applying Over Existing Wax or Sealant', description: 'Old wax or sealant has to be fully stripped first, or the ceramic coating bonds to that layer instead of the clear coat itself.' },
+  { title: 'Expecting It to Stop Rock Chips', description: 'Ceramic coating is a chemical and UV protectant, not an impact-resistant film — paint protection film (PPF) is the right tool for that job.' },
+];
+
+const SIGNS_NEEDS_MAINTENANCE = [
+  'Water no longer beads tightly on the surface — it sheets instead',
+  'Dust and dirt stick more than they used to and no longer rinse off easily',
+  "It's been 2+ years since application without a maintenance inspection",
+  'Visible swirl marks have started appearing despite the coating',
 ];
 
 const FAQS = [
@@ -82,13 +112,31 @@ export default function CeramicCoatingPage() {
       </section>
 
       <section className="py-16 bg-gray-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-bold mb-8 text-center">See the Difference</h2>
-          <CeramicCoatingDiagram />
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+          <h2 className="text-2xl font-bold mb-2 text-center">How Ceramic Coating Actually Works</h2>
+          <p className="text-gray-700 leading-relaxed">
+            Ceramic coating is built around silicon dioxide (SiO2) or titanium dioxide (TiO2) nanoparticles
+            suspended in a liquid carrier. When applied to clean, correctly prepped paint, these particles
+            cross-link into a thin, hard layer that chemically bonds to the clear coat rather than just sitting
+            on top of it the way wax does. That bond is what produces the hydrophobic effect — water beads
+            tightly and rolls off instead of sheeting across the surface, carrying dust and light grime with it.
+          </p>
+          <p className="text-gray-700 leading-relaxed">
+            Coating hardness is typically measured on the pencil hardness scale, with professional-grade coatings
+            rated around 9H. For comparison, factory clear coat alone sits closer to 2H-4H. That added surface
+            hardness is what makes coated paint more resistant to fine scratching from washing and light contact —
+            though it doesn't make paint immune to rock chips or deep scratches, which go well beyond what any
+            surface coating can stop.
+          </p>
         </div>
       </section>
 
-      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-16 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-2xl font-bold mb-8 text-center">See the Difference</h2>
+        <CeramicCoatingDiagram />
+      </section>
+
+      <section className="py-16 bg-gray-50 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-2xl font-bold mb-8 text-center">Coating Tiers</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
           {TIERS.map((tier) => (
@@ -104,6 +152,38 @@ export default function CeramicCoatingPage() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="py-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-2xl font-bold mb-8 text-center">Ceramic Coating vs. the Alternatives</h2>
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-sm">
+            <thead>
+              <tr className="border-b-2 border-gray-200">
+                <th className="text-left py-3 pr-4 font-semibold">Protection</th>
+                <th className="text-left py-3 pr-4 font-semibold">Durability</th>
+                <th className="text-left py-3 pr-4 font-semibold">Hydrophobic Effect</th>
+                <th className="text-left py-3 pr-4 font-semibold">Chemical Resistance</th>
+                <th className="text-left py-3 font-semibold">Maintenance</th>
+              </tr>
+            </thead>
+            <tbody>
+              {COMPARISON.map((row) => (
+                <tr key={row.name} className={`border-b border-gray-100 ${row.name === 'Ceramic Coating' ? 'bg-gray-50 font-medium' : ''}`}>
+                  <td className="py-3 pr-4">{row.name}</td>
+                  <td className="py-3 pr-4 text-gray-600">{row.durability}</td>
+                  <td className="py-3 pr-4 text-gray-600">{row.hydrophobic}</td>
+                  <td className="py-3 pr-4 text-gray-600">{row.chemicalResistance}</td>
+                  <td className="py-3 text-gray-600">{row.maintenance}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-xs text-gray-500 mt-4">
+          PPF and ceramic coating solve different problems — PPF absorbs physical impact like rock chips, while
+          ceramic coating protects against UV, chemical staining, and hard water. Many vehicles use both.
+        </p>
       </section>
 
       <section className="py-16 bg-gray-50">
@@ -123,6 +203,45 @@ export default function CeramicCoatingPage() {
             ))}
           </ol>
         </div>
+      </section>
+
+      <section className="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-2xl font-bold mb-8 text-center">Caring for Your Coating After Application</h2>
+        <ul className="space-y-3">
+          {MAINTENANCE_REQUIREMENTS.map((item) => (
+            <li key={item} className="flex items-start gap-2 bg-gray-50 border border-gray-200 rounded-lg p-4 text-sm text-gray-700">
+              <Check className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl font-bold mb-8 text-center">Mistakes That Shorten Coating Life</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            {COMMON_MISTAKES.map((item) => (
+              <div key={item.title} className="bg-white border border-gray-200 rounded-lg p-6">
+                <X className="w-6 h-6 text-red-500 mb-3" />
+                <h3 className="font-bold mb-2">{item.title}</h3>
+                <p className="text-sm text-gray-600">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-2xl font-bold mb-8 text-center">Signs Your Coating Needs a Maintenance Check</h2>
+        <ul className="space-y-3">
+          {SIGNS_NEEDS_MAINTENANCE.map((sign) => (
+            <li key={sign} className="flex items-start gap-3 bg-gray-50 border border-gray-200 rounded-lg p-4">
+              <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+              <span className="text-sm text-gray-700">{sign}</span>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">

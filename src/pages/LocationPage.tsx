@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
-import { ChevronDown, Phone, Quote } from 'lucide-react';
+import { ChevronDown, Phone, Quote, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import SEO from '../components/SEO';
 import { FAQSchema } from '../components/SchemaMarkup';
 import PopularPackages from '../components/PopularPackages';
@@ -43,9 +43,34 @@ export default function LocationPage({ content }: LocationPageProps) {
       </section>
 
       <section className="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+        <h2 className="text-2xl font-bold mb-2">The {content.name} Environment, Explained</h2>
+        <p className="text-gray-700 leading-relaxed">{content.neighborhoodGuide[0]}</p>
+        <p className="text-gray-700 leading-relaxed">{content.neighborhoodGuide[1]}</p>
+      </section>
+
+      <section className="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
         <h2 className="text-2xl font-bold mb-2">Why {content.name} Trusts Us</h2>
         <p className="text-gray-700 leading-relaxed">{content.whyUs[0]}</p>
         <p className="text-gray-700 leading-relaxed">{content.whyUs[1]}</p>
+      </section>
+
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl font-bold mb-2 text-center">Vehicle Care Challenges Specific to {content.name}</h2>
+          <p className="text-gray-600 text-center mb-8 max-w-2xl mx-auto">
+            Generic detailing advice doesn't account for what's actually happening to your vehicle here. These are
+            the issues we see most often in {content.name}.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            {content.vehicleChallenges.map((challenge) => (
+              <div key={challenge.title} className="bg-white border border-gray-200 rounded-lg p-6">
+                <AlertTriangle className="w-6 h-6 text-amber-600 mb-3" />
+                <h3 className="font-bold mb-2">{challenge.title}</h3>
+                <p className="text-sm text-gray-600">{challenge.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       <section className="py-16 bg-gray-50">
@@ -87,6 +112,20 @@ export default function LocationPage({ content }: LocationPageProps) {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl font-bold mb-8 text-center">Maintenance Tips for {content.name} Vehicle Owners</h2>
+          <ul className="space-y-3">
+            {content.maintenanceTips.map((tip) => (
+              <li key={tip} className="flex items-start gap-3 bg-white border border-gray-200 rounded-lg p-4">
+                <CheckCircle2 className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                <span className="text-sm text-gray-700">{tip}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

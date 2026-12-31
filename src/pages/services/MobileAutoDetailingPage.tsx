@@ -20,16 +20,36 @@ export default function MobileAutoDetailingPage() {
         'Spray wax or premium wax protection',
         'Dashboard and trim UV-protectant dressing',
       ]}
+      processSteps={[
+        { step: 'Pre-Inspection Walkaround', detail: 'We check paint condition with a visual and touch test for roughness from bonded contaminants, note any existing swirl marks or trim issues, and confirm the package fits what we find.' },
+        { step: 'Interior Extraction First', detail: 'We vacuum and extract the interior before washing the exterior, since opening doors during an exterior wash tracks water and grime back onto clean carpets.' },
+        { step: 'Two-Bucket Exterior Wash', detail: 'We rinse first to float loose grit off the surface, then wash with a grit guard and separate rinse bucket so the wash mitt never reintroduces dirt into fresh soap.' },
+        { step: 'Wheels, Jambs, and Trim', detail: "Wheels and tires are cleaned with a dedicated non-acidic wheel cleaner before the body panels, since wheel contaminants are more aggressive and we don't want cross-contamination." },
+        { step: 'Final Protection and Dry', detail: 'We hand-dry with a clean microfiber to prevent water spotting, then apply spray wax or sealant depending on package before a final walkthrough with you.' },
+      ]}
+      signsYouNeedIt={[
+        "It's been more than 10-12 weeks since your last professional detail",
+        'Dust has visibly built up in your air vents or on the dashboard',
+        'Water no longer beads on the hood when it rains',
+        'You can feel roughness on the paint when running a clean hand over it',
+        "There's a lingering odor you can't place",
+      ]}
       benefits={[
         { title: 'Total Convenience', description: 'We come to your home, office, or job site — no drop-off required.' },
         { title: 'Self-Contained Equipment', description: 'Our vans carry their own water and power, keeping us HOA-friendly.' },
         { title: 'Climate-Specific Process', description: "Built around Albuquerque's sun, dust, and hard water conditions." },
+      ]}
+      mythsVsFacts={[
+        { myth: "Mobile detailing can't do as thorough a job as an in-shop detail.", fact: 'Our vans carry the same professional-grade extraction equipment, pressure washers, and polishers a shop uses — the only difference is we bring it to you instead of the other way around.' },
+        { myth: 'You need to provide water and electricity for a mobile detailer.', fact: "Our van carries its own water tank and generator, so we never tap into your home's water or power." },
+        { myth: 'Mobile detailing costs more because of the convenience.', fact: "Our mobile pricing is in line with (and often below) comparable Albuquerque shop pricing, since we don't carry the overhead of a physical storefront." },
       ]}
       whoFor={[
         { title: 'Busy Professionals', description: 'Get your car detailed while you work, without losing time to a shop visit.' },
         { title: 'Families', description: 'Skip the hassle of coordinating a shop drop-off around school and activities.' },
         { title: 'Business Fleets', description: 'Keep vehicles in service with recurring on-site detailing programs.' },
       ]}
+      professionalVsDiy="A driveway wash with a garden hose and sponge can't replicate what a two-bucket method, pH-balanced soap, and proper drying technique accomplish — most of the swirl marks we polish out during paint correction came from years of well-intentioned DIY washing or automatic car washes. Professional detailing also includes steps most owners skip entirely, like clay bar decontamination and UV-protectant conditioning, that prevent damage rather than just addressing it after the fact."
       faqs={[
         { question: 'Do I need to provide water or power?', answer: 'No, our vans are fully self-contained and do not rely on your home or business utilities.' },
         { question: 'How long does an appointment take?', answer: 'Most full details take 2-4 hours depending on vehicle size and condition.' },

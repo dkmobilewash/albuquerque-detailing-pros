@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, ChevronDown, Phone } from 'lucide-react';
+import { Check, ChevronDown, Phone, AlertCircle, X } from 'lucide-react';
 import SEO from './SEO';
 import { FAQSchema } from './SchemaMarkup';
 import RelatedServices from './RelatedServices';
@@ -12,6 +12,16 @@ interface BenefitOrAudience {
   description: string;
 }
 
+interface ProcessStep {
+  step: string;
+  detail: string;
+}
+
+interface MythFact {
+  myth: string;
+  fact: string;
+}
+
 interface ServicePageTemplateProps {
   slug: string;
   title: string;
@@ -22,8 +32,12 @@ interface ServicePageTemplateProps {
   imageUrl?: string;
   introText?: string;
   whatIncluded: string[];
+  processSteps?: ProcessStep[];
+  signsYouNeedIt?: string[];
   benefits: BenefitOrAudience[];
+  mythsVsFacts?: MythFact[];
   whoFor: BenefitOrAudience[];
+  professionalVsDiy?: string;
   faqs: FAQItem[];
   relatedServiceSlugs?: string[];
 }
@@ -38,8 +52,12 @@ export default function ServicePageTemplate({
   imageUrl,
   introText,
   whatIncluded,
+  processSteps,
+  signsYouNeedIt,
   benefits,
+  mythsVsFacts,
   whoFor,
+  professionalVsDiy,
   faqs,
   relatedServiceSlugs,
 }: ServicePageTemplateProps) {
@@ -107,6 +125,43 @@ export default function ServicePageTemplate({
         </div>
       </section>
 
+      {processSteps && processSteps.length > 0 && (
+        <section className="py-16 bg-white">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-2xl font-bold mb-8 text-center">How We Actually Do It</h2>
+            <ol className="space-y-4">
+              {processSteps.map((step, index) => (
+                <li key={step.step} className="flex gap-4 bg-gray-50 border border-gray-200 rounded-lg p-5">
+                  <span className="flex-shrink-0 w-8 h-8 rounded-full bg-black text-white flex items-center justify-center font-bold text-sm">
+                    {index + 1}
+                  </span>
+                  <div>
+                    <h3 className="font-semibold mb-1">{step.step}</h3>
+                    <p className="text-sm text-gray-600">{step.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
+
+      {signsYouNeedIt && signsYouNeedIt.length > 0 && (
+        <section className="py-16 bg-gray-50">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-2xl font-bold mb-8 text-center">Signs Your Vehicle Needs This</h2>
+            <ul className="space-y-3">
+              {signsYouNeedIt.map((sign) => (
+                <li key={sign} className="flex items-start gap-3 bg-white border border-gray-200 rounded-lg p-4">
+                  <AlertCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+                  <span className="text-sm text-gray-700">{sign}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold mb-8 text-center">Benefits</h2>
@@ -121,12 +176,34 @@ export default function ServicePageTemplate({
         </div>
       </section>
 
-      <section className="py-16 bg-gray-50">
+      {mythsVsFacts && mythsVsFacts.length > 0 && (
+        <section className="py-16 bg-gray-50">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-2xl font-bold mb-8 text-center">Myths vs. Facts</h2>
+            <div className="space-y-4">
+              {mythsVsFacts.map((item) => (
+                <div key={item.myth} className="bg-white border border-gray-200 rounded-lg p-5 space-y-2">
+                  <div className="flex items-start gap-2">
+                    <X className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
+                    <p className="text-sm font-semibold">{item.myth}</p>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <Check className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                    <p className="text-sm text-gray-600">{item.fact}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold mb-8 text-center">Who Is This For?</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {whoFor.map((item) => (
-              <div key={item.title} className="p-6 bg-white border border-gray-200 rounded-lg">
+              <div key={item.title} className="p-6 bg-gray-50 border border-gray-200 rounded-lg">
                 <h3 className="font-bold mb-2">{item.title}</h3>
                 <p className="text-sm text-gray-600">{item.description}</p>
               </div>
@@ -134,6 +211,15 @@ export default function ServicePageTemplate({
           </div>
         </div>
       </section>
+
+      {professionalVsDiy && (
+        <section className="py-16 bg-gray-50">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-2xl font-bold mb-4 text-center">Professional vs. DIY</h2>
+            <p className="text-gray-700 leading-relaxed">{professionalVsDiy}</p>
+          </div>
+        </section>
+      )}
 
       <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
