@@ -1,5 +1,4 @@
 import ServicePageTemplate from '../../components/ServicePageTemplate';
-import { optimizeImageUrl } from '../../utils/imageOptimization';
 
 export default function MobileAutoDetailingPage() {
   return (
@@ -10,7 +9,7 @@ export default function MobileAutoDetailingPage() {
       metaTitle="Mobile Auto Detailing Albuquerque"
       metaDescription="Professional mobile auto detailing in Albuquerque, NM. Our self-contained vans bring the full detailing experience directly to you."
       keywords="mobile auto detailing Albuquerque, mobile car detailing near me"
-      imageUrl={optimizeImageUrl('https://picsum.photos/seed/adp-mobile-detailing/800/600', { width: 800, quality: 75 })}
+      imageUrl="/images/bmw-7-series-exterior-wash.webp"
       introText="Our mobile auto detailing service is fully self-contained, meaning we bring our own water and power directly to you. No shop drop-off, no coordinating a ride, and no waiting around — just a full detail wherever your vehicle already is."
       whatIncluded={[
         'Full interior vacuum and wipe-down',

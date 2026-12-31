@@ -10,7 +10,7 @@ export function InteriorDetailingPage() {
       metaTitle="Interior Car Detailing Albuquerque"
       metaDescription="Professional interior car detailing in Albuquerque, NM. Steam extraction, stain removal, pet odor treatment, and UV-protectant conditioning."
       keywords="interior car detailing Albuquerque, car interior cleaning, pet odor removal"
-      imageUrl={optimizeImageUrl('https://picsum.photos/seed/adp-interior-detailing/800/600', { width: 800, quality: 75 })}
+      imageUrl="/images/amg-gle-interior-clean.webp"
       introText="Albuquerque's dry climate and intense sun are hard on interiors — fading dash plastics, cracking leather, and baking in dust and odor. Our interior detailing service is built to counter all three."
       whatIncluded={[
         'Full vacuum of carpets, seats, and trunk',
@@ -71,7 +71,7 @@ export function ExteriorDetailingPage() {
       metaTitle="Exterior Car Detailing Albuquerque"
       metaDescription="Professional exterior car detailing in Albuquerque, NM. Two-bucket hand wash, clay bar decontamination, and premium wax protection."
       keywords="exterior car detailing Albuquerque, car wash and wax Albuquerque"
-      imageUrl={optimizeImageUrl('https://picsum.photos/seed/adp-exterior-detailing/800/600', { width: 800, quality: 75 })}
+      imageUrl="/images/amg-gle-exterior-black.webp"
       introText="Albuquerque's wind-blown dust and hard water make proper exterior care essential. Our process is built to safely remove contaminants without introducing new scratches."
       whatIncluded={[
         'Two-bucket hand wash with pH-neutral soap',

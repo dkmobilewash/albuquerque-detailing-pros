@@ -1,16 +1,24 @@
 import SEO from '../components/SEO';
 import { optimizeImageUrl } from '../utils/imageOptimization';
 
-const GALLERY_ITEMS = [
-  { id: 'exterior-1', label: 'Full Exterior Detail', seed: 'adp-exterior-1' },
-  { id: 'interior-1', label: 'Interior Deep Clean', seed: 'adp-interior-1' },
-  { id: 'ceramic-1', label: 'Ceramic Coating Finish', seed: 'adp-ceramic-1' },
+interface GalleryItem {
+  id: string;
+  label: string;
+  seed: string;
+  src?: string;
+}
+
+const GALLERY_ITEMS: GalleryItem[] = [
+  { id: 'exterior-1', label: 'Full Exterior Detail', seed: 'adp-exterior-1', src: '/images/amg-gle-exterior-black.webp' },
+  { id: 'interior-1', label: 'Interior Deep Clean', seed: 'adp-interior-1', src: '/images/amg-gle-interior-clean.webp' },
+  { id: 'ceramic-1', label: 'Ceramic Coating Finish', seed: 'adp-ceramic-1', src: '/images/amg-gle-exterior-gray.webp' },
+  { id: 'mobile-1', label: 'Mobile Detailing On-Site', seed: 'adp-mobile-1', src: '/images/bmw-7-series-exterior-wash.webp' },
+  { id: 'interior-2', label: 'Leather Conditioning', seed: 'adp-interior-2', src: '/images/amg-gle-interior-conditioning.webp' },
   { id: 'paint-1', label: 'Paint Correction Result', seed: 'adp-paint-1' },
   { id: 'wheel-1', label: 'Wheel & Tire Detail', seed: 'adp-wheel-1' },
   { id: 'engine-1', label: 'Engine Bay Cleaning', seed: 'adp-engine-1' },
   { id: 'fleet-1', label: 'Fleet Vehicle Wash', seed: 'adp-fleet-1' },
   { id: 'headlight-1', label: 'Headlight Restoration', seed: 'adp-headlight-1' },
-  { id: 'interior-2', label: 'Leather Conditioning', seed: 'adp-interior-2' },
 ];
 
 export default function GalleryPage() {
@@ -34,7 +42,7 @@ export default function GalleryPage() {
           {GALLERY_ITEMS.map((item) => (
             <figure key={item.id} className="rounded-lg overflow-hidden border border-gray-200">
               <img
-                src={optimizeImageUrl(`https://picsum.photos/seed/${item.seed}/800/600`, { width: 800, quality: 75 })}
+                src={item.src || optimizeImageUrl(`https://picsum.photos/seed/${item.seed}/800/600`, { width: 800, quality: 75 })}
                 alt={item.label}
                 width={800}
                 height={600}

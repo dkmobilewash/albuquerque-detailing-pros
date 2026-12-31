@@ -6,7 +6,6 @@ import CeramicCoatingDiagram from '../../components/CeramicCoatingDiagram';
 import RelatedServices from '../../components/RelatedServices';
 import { getPhoneLink, formatPhoneDisplay } from '../../config/business';
 import { useBookingModal } from '../../context/BookingModalContext';
-import { optimizeImageUrl } from '../../utils/imageOptimization';
 
 const TIERS = [
   { name: 'Single-Layer Coating', duration: '2 years', text: 'Entry-level nano-ceramic protection, ideal for daily drivers on a budget.' },
@@ -79,10 +78,7 @@ export default function CeramicCoatingPage() {
       <section
         className="relative py-20 bg-black text-white bg-cover bg-center"
         style={{
-          backgroundImage: `linear-gradient(to bottom, rgba(0,0,0,0.75), rgba(0,0,0,0.9)), url(${optimizeImageUrl(
-            'https://picsum.photos/seed/adp-ceramic-hero/1600/900',
-            { width: 1600, quality: 70 }
-          )})`,
+          backgroundImage: `linear-gradient(to bottom, rgba(0,0,0,0.75), rgba(0,0,0,0.9)), url('/images/amg-gle-exterior-black.webp')`,
         }}
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

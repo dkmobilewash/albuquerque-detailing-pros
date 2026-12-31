@@ -9,7 +9,6 @@ import CostGuideForm from '../components/CostGuideForm';
 import { getPhoneLink, formatPhoneDisplay, getFullAddress } from '../config/business';
 import { useBookingModal } from '../context/BookingModalContext';
 import { faqs } from '../data/services';
-import { optimizeImageUrl } from '../utils/imageOptimization';
 import { trackBookNowClick, trackPhoneClick } from '../utils/analytics';
 
 const PACKAGE_HELPER = [
@@ -63,10 +62,7 @@ export default function HomePage() {
       <section
         className="relative pt-32 pb-24 bg-black text-white bg-cover bg-center"
         style={{
-          backgroundImage: `linear-gradient(to bottom, rgba(0,0,0,0.75), rgba(0,0,0,0.85)), url(${optimizeImageUrl(
-            'https://picsum.photos/seed/adp-hero/1600/900',
-            { width: 1600, quality: 70 }
-          )})`,
+          backgroundImage: `linear-gradient(to bottom, rgba(0,0,0,0.75), rgba(0,0,0,0.85)), url('/images/amg-gle-exterior-gray.webp')`,
         }}
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
