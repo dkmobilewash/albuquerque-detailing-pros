@@ -83,27 +83,62 @@ export default function SchemaMarkup() {
       priceRange: '$$',
       aggregateRating: {
         '@type': 'AggregateRating',
-        ratingValue: '4.9',
-        reviewCount: '187',
+        ratingValue: '5.0',
+        reviewCount: '16',
       },
       review: [
         {
           '@type': 'Review',
-          author: { '@type': 'Person', name: 'Maria S.' },
+          author: { '@type': 'Person', name: 'Donnie Dimes' },
           reviewRating: { '@type': 'Rating', ratingValue: '5' },
-          reviewBody: 'Best mobile detailing in Albuquerque. My car looks brand new every time.',
+          reviewBody:
+            'My car truly look better than the day I got it from the dealership. Well worth the investment, great company to work with. Super professional and would highly recommend to anyone looking for great detailing work.',
         },
         {
           '@type': 'Review',
-          author: { '@type': 'Person', name: 'James T.' },
+          author: { '@type': 'Person', name: 'River Reed' },
           reviewRating: { '@type': 'Rating', ratingValue: '5' },
-          reviewBody: 'Ceramic coating held up perfectly through the summer. Highly recommend.',
+          reviewBody:
+            "If I could give these guys 6 stars I would, completely transformed my vehicle with their full detail package. A little pricey but 100% worth the investment. I don't think my car has ever looked this good.",
         },
         {
           '@type': 'Review',
-          author: { '@type': 'Person', name: 'Angela R.' },
+          author: { '@type': 'Person', name: 'John Kuraku' },
           reviewRating: { '@type': 'Rating', ratingValue: '5' },
-          reviewBody: 'Convenient, professional, and thorough. They came to my office in Rio Rancho.',
+          reviewBody:
+            "Highest quality detailing company I have used in Albuquerque hands down and I have used tons. Showed up on time, came prepared with everything, very respectful, and left my car looking incredible. I will definitely be using them as my go to detailer from now on.",
+        },
+        {
+          '@type': 'Review',
+          author: { '@type': 'Person', name: 'Roberta Barron' },
+          reviewRating: { '@type': 'Rating', ratingValue: '5' },
+          reviewBody:
+            'These guys did an amazing job detailing mine and my husbands vehicles. Their crew was very professional, showed up on time, and delivered amazing results.',
+        },
+        {
+          '@type': 'Review',
+          author: { '@type': 'Person', name: 'Jorge' },
+          reviewRating: { '@type': 'Rating', ratingValue: '5' },
+          reviewBody:
+            "Albuquerque Detailing Pros did an incredible job detailing my Mercedes. The attention to detail was incredible — I'm pretty picky when it comes to my car but I couldn't find a single spot they missed.",
+        },
+        {
+          '@type': 'Review',
+          author: { '@type': 'Person', name: 'Pink Knagroo' },
+          reviewRating: { '@type': 'Rating', ratingValue: '5' },
+          reviewBody: "Never had my car feel like it's brand new until I hired these people to do a detail.",
+        },
+        {
+          '@type': 'Review',
+          author: { '@type': 'Person', name: 'Peach Mae' },
+          reviewRating: { '@type': 'Rating', ratingValue: '5' },
+          reviewBody: 'They did an amazing job!! I loved the results and am happy I went here! I recommend!!',
+        },
+        {
+          '@type': 'Review',
+          author: { '@type': 'Person', name: 'ToriKing' },
+          reviewRating: { '@type': 'Rating', ratingValue: '5' },
+          reviewBody: 'My car was completely trashed before I got my car detailed by these fellas.',
         },
       ],
       hasOfferCatalog: {

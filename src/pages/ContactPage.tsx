@@ -196,7 +196,8 @@ export default function ContactPage() {
               title="Albuquerque Detailing Pros Location"
               className="w-full h-full"
               loading="lazy"
-              src={`https://www.google.com/maps?q=${encodeURIComponent(getFullAddress())}&output=embed`}
+              referrerPolicy="strict-origin-when-cross-origin"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d213255.60164109978!2d-106.74553702801035!3d35.310684560117274!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x87189f81dc75aa79%3A0x445347ee9012d3f4!2sAlbuquerque%20Detailing%20Pros!5e1!3m2!1sen!2sus!4v1798758672229!5m2!1sen!2sus"
             />
           </div>
 

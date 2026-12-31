@@ -25,10 +25,46 @@ const CONDITION_CARDS = [
   { icon: HomeIcon, title: 'HOA & Apartment Living', text: 'Our self-contained vans bring their own water and power, keeping us compliant with most at-home washing restrictions.' },
 ];
 
+const GOOGLE_REVIEWS_URL = 'https://www.google.com/maps?cid=4923357907591025652';
+
 const TESTIMONIALS = [
-  { name: 'Maria S.', location: 'Albuquerque, NM', quote: 'Best mobile detailing in Albuquerque. My car looks brand new every time.' },
-  { name: 'James T.', location: 'Rio Rancho, NM', quote: 'Ceramic coating held up perfectly through the summer. Highly recommend.' },
-  { name: 'Angela R.', location: 'Corrales, NM', quote: 'Convenient, professional, and thorough. They came right to my property.' },
+  {
+    name: 'Donnie Dimes',
+    quote:
+      'My car truly look better than the day I got it from the dealership. Well worth the investment, great company to work with. Super professional and would highly recommend to anyone looking for great detailing work.',
+  },
+  {
+    name: 'River Reed',
+    quote:
+      "If I could give these guys 6 stars I would, completely transformed my vehicle with their full detail package. A little pricey but 100% worth the investment. I don't think my car has ever looked this good.",
+  },
+  {
+    name: 'John Kuraku',
+    quote:
+      "Highest quality detailing company I have used in Albuquerque hands down and I have used tons. Showed up on time, came prepared with everything — they didn't need to hook up to power or water — very respectful, and left my car looking incredible. I will definitely be using them as my go to detailer from now on.",
+  },
+  {
+    name: 'Roberta Barron',
+    quote:
+      'These guys did an amazing job detailing mine and my husbands vehicles. Their crew was very professional, showed up on time, and delivered amazing results. I will be using them again in the future.',
+  },
+  {
+    name: 'Jorge',
+    quote:
+      "Albuquerque Detailing Pros did an incredible job detailing my Mercedes. The attention to detail was incredible — I'm pretty picky when it comes to my car but I couldn't find a single spot they missed.",
+  },
+  {
+    name: 'Pink Knagroo',
+    quote: "Never had my car feel like it's brand new until I hired these people to do a detail.",
+  },
+  {
+    name: 'Peach Mae',
+    quote: 'They did an amazing job!! I loved the results and am happy I went here! I recommend!!',
+  },
+  {
+    name: 'ToriKing',
+    quote: 'My car was completely trashed before I got my car detailed by these fellas.',
+  },
 ];
 
 export default function HomePage() {
@@ -124,7 +160,7 @@ export default function HomePage() {
       <section className="bg-gray-900 text-white py-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap justify-center gap-8 text-sm">
           <span className="flex items-center gap-2">
-            <Star className="w-4 h-4 fill-current" /> 4.9-Star Google Rating
+            <Star className="w-4 h-4 fill-current" /> 5.0-Star Google Rating (16 Reviews)
           </span>
           <span className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4" /> Licensed &amp; Insured
@@ -227,23 +263,33 @@ export default function HomePage() {
 
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-bold mb-8 text-center">What Our Customers Say</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
+          <h2 className="text-2xl font-bold mb-2 text-center">What Our Customers Say</h2>
+          <p className="text-sm text-gray-500 text-center mb-8">
+            5.0 stars from 16 real reviews on our Google Business Profile
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
             {TESTIMONIALS.map((t) => (
-              <div key={t.name} className="bg-white border border-gray-200 rounded-lg p-6">
+              <div key={t.name} className="bg-white border border-gray-200 rounded-lg p-6 flex flex-col">
                 <div className="flex gap-1 mb-3 text-amber-500">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star key={i} className="w-4 h-4 fill-current" />
                   ))}
                 </div>
-                <p className="text-sm text-gray-700 mb-4">&ldquo;{t.quote}&rdquo;</p>
-                <p className="text-sm font-semibold">
-                  {t.name} &mdash; {t.location}
-                </p>
+                <p className="text-sm text-gray-700 mb-4 flex-1">&ldquo;{t.quote}&rdquo;</p>
+                <p className="text-sm font-semibold">{t.name}</p>
+                <p className="text-xs text-gray-500">Google review</p>
               </div>
             ))}
           </div>
-          <div className="text-center">
+          <div className="text-center space-x-6">
+            <a
+              href={GOOGLE_REVIEWS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline font-semibold text-sm"
+            >
+              Read all our reviews on Google
+            </a>
             <Link to="/gallery" className="underline font-semibold text-sm">
               See more of our work in the gallery
             </Link>
