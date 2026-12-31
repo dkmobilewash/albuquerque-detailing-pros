@@ -1,5 +1,4 @@
 import ServicePageTemplate from '../../components/ServicePageTemplate';
-import { optimizeImageUrl } from '../../utils/imageOptimization';
 
 export function InteriorDetailingPage() {
   return (
@@ -193,7 +192,7 @@ export function HeadlightRestorationPage() {
       metaTitle="Headlight Restoration Albuquerque"
       metaDescription="Professional headlight restoration in Albuquerque, NM. Restore clarity and night visibility with wet-sanding, polishing, and UV-resistant sealant."
       keywords="headlight restoration Albuquerque, cloudy headlights fix"
-      imageUrl={optimizeImageUrl('https://picsum.photos/seed/adp-headlight-restoration/800/600', { width: 800, quality: 75 })}
+      imageUrl="/images/headlight-restoration-before-after.webp"
       introText="Cloudy, yellowed headlights are extremely common in Albuquerque's high-UV climate — and they can cut usable light output by more than half, making this a safety issue as much as a cosmetic one."
       whatIncluded={[
         'Lens oxidation assessment',
@@ -253,7 +252,7 @@ export function EngineBayDetailingPage() {
       metaTitle="Engine Bay Detailing Albuquerque"
       metaDescription="Professional engine bay detailing in Albuquerque, NM. Safe, low-pressure cleaning that reveals leaks and improves resale value."
       keywords="engine bay detailing Albuquerque, engine cleaning car"
-      imageUrl={optimizeImageUrl('https://picsum.photos/seed/adp-engine-bay/800/600', { width: 800, quality: 75 })}
+      imageUrl="/images/audi-engine-bay-detail.webp"
       introText="A clean engine bay does more than look good — it makes new leaks immediately visible and signals a well-maintained vehicle to buyers and mechanics alike."
       whatIncluded={[
         'Coverage of sensitive electrical components and intake',

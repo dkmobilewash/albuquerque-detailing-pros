@@ -6,6 +6,8 @@ interface GalleryItem {
   label: string;
   seed: string;
   src?: string;
+  /** 'contain' for before/after collages where cropping would hide half the image. */
+  fit?: 'cover' | 'contain';
 }
 
 const GALLERY_ITEMS: GalleryItem[] = [
@@ -24,9 +26,9 @@ const GALLERY_ITEMS: GalleryItem[] = [
   { id: 'ceramic-3', label: 'Ceramic Coating Finish', seed: 'adp-ceramic-3', src: '/images/bmw-4-series-coupe-exterior-gray.webp' },
   { id: 'exterior-6', label: 'Enthusiast Vehicle Detail', seed: 'adp-exterior-6', src: '/images/porsche-911-exterior-black.webp' },
   { id: 'exterior-7', label: 'Full Exterior Detail', seed: 'adp-exterior-7', src: '/images/lexus-es-exterior-maroon.webp' },
-  { id: 'wheel-1', label: 'Wheel & Tire Detail', seed: 'adp-wheel-1' },
-  { id: 'engine-1', label: 'Engine Bay Cleaning', seed: 'adp-engine-1' },
-  { id: 'headlight-1', label: 'Headlight Restoration', seed: 'adp-headlight-1' },
+  { id: 'wheel-1', label: 'Wheel & Tire Detail', seed: 'adp-wheel-1', src: '/images/wheel-tire-detail-closeup.webp' },
+  { id: 'engine-1', label: 'Engine Bay Cleaning', seed: 'adp-engine-1', src: '/images/audi-engine-bay-detail.webp' },
+  { id: 'headlight-1', label: 'Headlight Restoration: Before & After', seed: 'adp-headlight-1', src: '/images/headlight-restoration-before-after.webp', fit: 'contain' },
 ];
 
 export default function GalleryPage() {
@@ -49,15 +51,17 @@ export default function GalleryPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {GALLERY_ITEMS.map((item) => (
             <figure key={item.id} className="rounded-lg overflow-hidden border border-gray-200">
-              <img
-                src={item.src || optimizeImageUrl(`https://picsum.photos/seed/${item.seed}/800/600`, { width: 800, quality: 75 })}
-                alt={item.label}
-                width={800}
-                height={600}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-56 object-cover"
-              />
+              <div className={item.fit === 'contain' ? 'bg-gray-100 h-72 flex items-center justify-center' : ''}>
+                <img
+                  src={item.src || optimizeImageUrl(`https://picsum.photos/seed/${item.seed}/800/600`, { width: 800, quality: 75 })}
+                  alt={item.label}
+                  width={800}
+                  height={600}
+                  loading="lazy"
+                  decoding="async"
+                  className={item.fit === 'contain' ? 'w-full h-72 object-contain' : 'w-full h-56 object-cover'}
+                />
+              </div>
               <figcaption className="p-3 text-sm font-medium bg-white">{item.label}</figcaption>
             </figure>
           ))}
