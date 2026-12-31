@@ -27,9 +27,14 @@ export default function Navigation() {
     <header className="fixed top-0 left-0 right-0 z-40 bg-[#000000]/95 backdrop-blur-sm border-b border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
-          <Link to="/" className="flex items-center gap-2 text-white font-bold text-lg lg:text-xl">
-            <span className="bg-white text-black rounded px-2 py-1">ADP</span>
-            <span className="hidden sm:inline">{NAP.name}</span>
+          <Link to="/" className="flex items-center">
+            <img
+              src="/logo.webp"
+              alt={NAP.name}
+              className="h-8 lg:h-10 w-auto"
+              width={760}
+              height={279}
+            />
           </Link>
 
           <nav className="hidden lg:flex items-center gap-8">

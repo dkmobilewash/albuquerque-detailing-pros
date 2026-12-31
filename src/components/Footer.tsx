@@ -20,8 +20,8 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
           <div>
-            <Link to="/" className="flex items-center gap-2 text-white font-bold text-lg mb-3">
-              <span className="bg-white text-black rounded px-2 py-1">ADP</span>
+            <Link to="/" className="flex items-center mb-3">
+              <img src="/logo.webp" alt={NAP.name} className="h-9 w-auto" width={760} height={279} />
             </Link>
             <p className="text-sm text-gray-400 mb-4">
               {NAP.name} brings professional mobile auto detailing, ceramic coating, and fleet
