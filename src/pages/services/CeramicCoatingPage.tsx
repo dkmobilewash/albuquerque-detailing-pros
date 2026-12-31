@@ -78,7 +78,7 @@ export default function CeramicCoatingPage() {
       <section
         className="relative py-20 bg-black text-white bg-cover bg-center"
         style={{
-          backgroundImage: `linear-gradient(to bottom, rgba(0,0,0,0.75), rgba(0,0,0,0.9)), url('/images/amg-gle-exterior-black.webp')`,
+          backgroundImage: `linear-gradient(to bottom, rgba(0,0,0,0.75), rgba(0,0,0,0.9)), url('/images/bmw-4-series-coupe-exterior-gray.webp')`,
         }}
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
