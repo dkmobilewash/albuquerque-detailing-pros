@@ -132,7 +132,7 @@ export function PaintCorrectionPage() {
       metaTitle="Paint Correction Albuquerque"
       metaDescription="Professional paint correction in Albuquerque, NM. Machine polishing removes swirl marks, oxidation, and light scratches to restore your paint's true gloss."
       keywords="paint correction Albuquerque, swirl mark removal, scratch removal car"
-      imageUrl={optimizeImageUrl('https://picsum.photos/seed/adp-paint-correction/800/600', { width: 800, quality: 75 })}
+      imageUrl="/images/cadillac-escalade-v-exterior-black.webp"
       introText="Years of automatic car washes and Albuquerque's dust leave most vehicles with a network of fine swirl marks. Paint correction restores a flat, reflective finish by carefully leveling the clear coat."
       whatIncluded={[
         'Paint depth measurement',

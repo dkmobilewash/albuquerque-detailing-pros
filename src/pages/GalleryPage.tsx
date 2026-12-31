@@ -14,10 +14,13 @@ const GALLERY_ITEMS: GalleryItem[] = [
   { id: 'ceramic-1', label: 'Ceramic Coating Finish', seed: 'adp-ceramic-1', src: '/images/amg-gle-exterior-gray.webp' },
   { id: 'mobile-1', label: 'Mobile Detailing On-Site', seed: 'adp-mobile-1', src: '/images/bmw-7-series-exterior-wash.webp' },
   { id: 'interior-2', label: 'Leather Conditioning', seed: 'adp-interior-2', src: '/images/amg-gle-interior-conditioning.webp' },
-  { id: 'paint-1', label: 'Paint Correction Result', seed: 'adp-paint-1' },
+  { id: 'paint-1', label: 'Paint Correction Result', seed: 'adp-paint-1', src: '/images/cadillac-escalade-v-exterior-black.webp' },
+  { id: 'exterior-2', label: 'Showroom-Ready Finish', seed: 'adp-exterior-2', src: '/images/bmw-4-series-exterior-black.webp' },
+  { id: 'exterior-3', label: 'Full Detail Complete', seed: 'adp-exterior-3', src: '/images/mercedes-gls-exterior-white.webp' },
+  { id: 'mobile-2', label: 'Mobile Detailing on Location', seed: 'adp-mobile-2', src: '/images/lexus-lc-mobile-detailing-van.webp' },
+  { id: 'exterior-4', label: 'Fresh Off the Wash', seed: 'adp-exterior-4', src: '/images/bmw-sedan-exterior-gray.webp' },
   { id: 'wheel-1', label: 'Wheel & Tire Detail', seed: 'adp-wheel-1' },
   { id: 'engine-1', label: 'Engine Bay Cleaning', seed: 'adp-engine-1' },
-  { id: 'fleet-1', label: 'Fleet Vehicle Wash', seed: 'adp-fleet-1' },
   { id: 'headlight-1', label: 'Headlight Restoration', seed: 'adp-headlight-1' },
 ];
 
